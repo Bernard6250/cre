@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord Admin - CRED</title>
+    <link rel="icon" type="image/x-icon" href="logo.jpg">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --light-blue: #dbeafe;
+            --primary-green: #10b981;
+            --secondary-green: #34d399;
+            --light-green: #d1fae5;
+            --pure-white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --font-primary: 'Inter', sans-serif;
+            --font-secondary: 'Playfair Display', serif;
+            --sidebar-width: 260px;
+            --header-height: 70px;
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition-base: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--gray-50);
+            color: var(--gray-800);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: var(--sidebar-width);
+            background: var(--gray-900);
+            color: var(--pure-white);
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .sidebar-logo img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            color: #9ca3af;
+            text-decoration: none;
+            transition: var(--transition-base);
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--pure-white);
+        }
+
+        .nav-item.active {
+            background: var(--primary-blue);
+            color: var(--pure-white);
+            border-left: 4px solid var(--primary-green);
+        }
+
+        .nav-item i {
+            width: 20px;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+
+        .main-header {
+            background: var(--pure-white);
+            height: var(--header-height);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-700);
+            cursor: pointer;
+        }
+
+        .main-header h1 {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-700);
+        }
+
+        .user-info i {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            padding: 2rem;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.75rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--pure-white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: var(--pure-white);
+        }
+
+        .stat-icon.formations {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        .stat-icon.evenements {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+        }
+
+        .stat-icon.galerie {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+
+        .stat-icon.inscriptions {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--gray-600);
+        }
+
+        /* Welcome Card */
+        .welcome-card {
+            background: linear-gradient(135deg, var(--light-blue), var(--light-green));
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: 2rem;
+        }
+
+        .welcome-card h2 {
+            color: var(--primary-blue);
+            font-size: 1.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .welcome-card p {
+            color: var(--gray-700);
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-base);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--pure-white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-300);
+        }
+
+        .btn-success {
+            background: var(--primary-green);
+            color: var(--pure-white);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--pure-white);
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Table */
+        .table-container {
+            background: var(--pure-white);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead {
+            background: var(--gray-100);
+        }
+
+        .data-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-700);
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--gray-50);
+        }
+
+        .data-table .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray-600);
+        }
+
+        .data-table .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray-600);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .action-btn.edit {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .action-btn.edit:hover {
+            background: var(--secondary-blue);
+            color: var(--pure-white);
+        }
+
+        .action-btn.delete {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .action-btn.delete:hover {
+            background: var(--danger);
+            color: var(--pure-white);
+        }
+
+        .action-btn.view {
+            background: var(--light-green);
+            color: var(--primary-green);
+        }
+
+        .action-btn.view:hover {
+            background: var(--primary-green);
+            color: var(--pure-white);
+        }
+
+        /* Galerie Grid */
+        .galerie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .galerie-item {
+            position: relative;
+            background: var(--pure-white);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+        }
+
+        .galerie-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .galerie-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+
+        .galerie-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--light-blue), var(--light-green));
+            color: var(--primary-blue);
+            font-size: 2rem;
+        }
+
+        .galerie-info {
+            padding: 1rem;
+        }
+
+        .galerie-info h4 {
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .galerie-info p {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        .galerie-actions {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--pure-white);
+            border-radius: var(--border-radius-lg);
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .modal-header h3 {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: var(--transition-base);
+        }
+
+        .modal-close:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .modal form {
+            padding: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+            font-family: var(--font-primary);
+            transition: var(--transition-base);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .details-content {
+            padding: 1.5rem;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .detail-value {
+            color: var(--gray-800);
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .badge.upcoming {
+            background: var(--light-green);
+            color: var(--primary-green);
+        }
+
+        .badge.ongoing {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .badge.completed {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .badge.past {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .quick-actions {
+                flex-direction: column;
+            }
+
+            .quick-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .galerie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <img src="logo.jpg" alt="CRED Logo">
+                <span>CRED Admin</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Tableau de bord</span>
+            </a>
+            <a href="#" class="nav-item" data-section="formations">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Formations</span>
+            </a>
+            <a href="#" class="nav-item" data-section="evenements">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Événements</span>
+            </a>
+            <a href="#" class="nav-item" data-section="galerie">
+                <i class="fas fa-images"></i>
+                <span>Galerie</span>
+            </a>
+            <a href="#" class="nav-item" data-section="inscriptions">
+                <i class="fas fa-user-plus"></i>
+                <span>Inscriptions</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-globe"></i>
+                <span>Voir le site</span>
+            </a>
+            <a href="#" class="nav-item" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Déconnexion</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="page-title">Tableau de bord</h1>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <ipan>Administrateur</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon formations">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="stat-formations">0</div>
+                        <div class="stat-label">Formations</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon evenements">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="stat-evenements">0</div>
+                        <div class="stat-label">Événements</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon galerie">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="stat-galerie">0</div>
+                        <div class="stat-label">Photos</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon inscriptions">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="stat-inscriptions">0</div>
+                        <div class="stat-label">Inscriptions</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-card">
+                <h2>Bienvenue dans votre espace administrateur</h2>
+                <p>Gérez facilement vos formations, événements, galerie et inscriptions depuis cette interface.</p>
+                <div class="quick-actions">
+                    <button class="btn btn-primary" onclick="showSection('formations'); openFormationModal();">
+                        <i class="fas fa-plus"></i> Ajouter une formation
+                    </button>
+                    <button class="btn btn-secondary" onclick="showSection('evenements'); openEvenementModal();">
+                        <i class="fas fa-plus"></i> Ajouter un événement
+                    </button>
+                    <button class="btn btn-success" onclick="showSection('galerie'); openGalerieModal();">
+                        <i class="fas fa-plus"></i> Ajouter une photo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formations Section -->
+        <section id="formations-section" class="content-section">
+            <div class="section-header">
+                <h2>Gestion des Formations</h2>
+                <button class="btn btn-primary" onclick="openFormationModal()">
+                    <i class="fas fa-plus"></i> Nouvelle formation
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Catégorie</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="formations-table-body">
+                        <tr>
+                            <td colspan="5" class="loading">Chargement...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Événements Section -->
+        <section id="evenements-section" class="content-section">
+            <div class="section-header">
+                <h2>Gestion des Événements</h2>
+                <button class="btn btn-primary" onclick="openEvenementModal()">
+                    <i class="fas fa-plus"></i> Nouvel événement
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Date</th>
+                            <th>Lieu</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="evenements-table-body">
+                        <tr>
+                            <td colspan="5" class="loading">Chargement...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Galerie Section -->
+        <section id="galerie-section" class="content-section">
+            <div class="section-header">
+                <h2>Gestion de la Galerie</h2>
+                <button class="btn btn-primary" onclick="openGalerieModal()">
+                    <i class="fas fa-plus"></i> Nouvelle photo
+                </button>
+            </div>
+            <div class="galerie-grid" id="galerie-grid">
+                <div class="loading">Chargement...</div>
+            </div>
+        </section>
+
+        <!-- Inscriptions Section -->
+        <section id="inscriptions-section" class="content-section">
+            <div class="section-header">
+                <h2>Inscriptions aux Formations</h2>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Formation</th>
+                            <th>Date inscription</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inscriptions-table-body">
+                        <tr>
+                            <td colspan="5" class="loading">Chargement...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Formation -->
+    <div id="formation-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="formation-modal-title">Nouvelle formation</h3>
+                <button class="modal-close" onclick="closeFormationModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="formation-form">
+                <input type="hidden" id="formation-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="formation-title">Titre</label>
+                        <input type="text" id="formation-title" placeholder="Ex: Éducation financière pour tous">
+                    </div>
+                    <div class="form-group">
+                        <label for="formation-category">Catégorie</label>
+                        <select id="formation-category">
+                            <option value="">Sélectionner une catégorie</option>
+                            <option value="education-financiere">Éducation Financière</option>
+                            <option value="coaching">Coaching & PNL</option>
+                            <option value="leadership">Leadership</option>
+                            <option value="recherche">Recherche</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="formation-date">Date</label>
+                        <input type="date" id="formation-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="formation-duration">Durée</label>
+                        <input type="text" id="formation-duration" placeholder="Ex: 3 jours">
+                    </div>
+                    <div class="form-group">
+                        <label for="formation-price">Prix</label>
+                        <input type="text" id="formation-price" placeholder="Ex: 50 000 FCFA">
+                    </div>
+                    <div class="form-group">
+                        <label for="formation-location">Lieu</label>
+                        <input type="text" id="formation-location" placeholder="Ex: Cotonou, Bénin">
+                    </div>
+                    <div class="form-group">
+                        <label for="formation-status">Statut</label>
+                        <select id="formation-status">
+                            <option value="">Sélectionner un statut</option>
+                            <option value="upcoming">À venir</option>
+                            <option value="ongoing">En cours</option>
+                            <option value="completed">Terminée</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="formation-description">Description</label>
+                        <textarea id="formation-description" rows="4"
+                            placeholder="Description de la formation..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="formation-image-file">Image</label>
+                        <input type="file" id="formation-image-file" accept="image/*">
+                        <input type="hidden" id="formation-current-image">
+                        <small class="form-help">Laissez vide pour conserver l'image actuelle</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="formation-video-url">URL de la vidéo (YouTube, Vimeo ou MP4)</label>
+                        <input type="text" id="formation-video-url"
+                            placeholder="Ex: https://www.youtube.com/watch?v=...">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="formation-external-link">Lien externe</label>
+                        <input type="url" id="formation-external-link" placeholder="https://example.com">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeFormationModal()">
+                        Annuler
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Événement -->
+    <div id="evenement-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="evenement-modal-title">Nouvel événement</h3>
+                <button class="modal-close" onclick="closeEvenementModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="evenement-form">
+                <input type="hidden" id="evenement-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="evenement-title">Titre</label>
+                        <input type="text" id="evenement-title" placeholder="Ex: Conférence annuelle">
+                    </div>
+                    <div class="form-group">
+                        <label for="evenement-date">Date</label>
+                        <input type="date" id="evenement-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="evenement-location">Lieu</label>
+                        <input type="text" id="evenement-location" placeholder="Ex: Porto-Novo">
+                    </div>
+                    <div class="form-group">
+                        <label for="evenement-type">Type</label>
+                        <input type="text" id="evenement-type" placeholder="Ex: Conférence">
+                    </div>
+                    <div class="form-group">
+                        <label for="evenement-status">Statut</label>
+                        <select id="evenement-status">
+                            <option value="">Sélectionner un statut</option>
+                            <option value="upcoming">À venir</option>
+                            <option value="past">Réalisé</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="evenement-description">Description</label>
+                        <textarea id="evenement-description" rows="4"
+                            placeholder="Description de l'événement..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="evenement-image-file">Image</label>
+                        <input type="file" id="evenement-image-file" accept="image/*">
+                        <input type="hidden" id="evenement-current-image">
+                        <small class="form-help">Laissez vide pour conserver l'image actuelle</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="evenement-video-url">URL de la vidéo (YouTube, Vimeo ou MP4)</label>
+                        <input type="text" id="evenement-video-url"
+                            placeholder="Ex: https://www.youtube.com/watch?v=...">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="evenement-external-link">Lien externe</label>
+                        <input type="url" id="evenement-external-link" placeholder="https://example.com">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEvenementModal()">
+                        Annuler
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Galerie -->
+    <div id="galerie-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="galerie-modal-title">Nouvelle photo</h3>
+                <button class="modal-close" onclick="closeGalerieModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="galerie-form">
+                <input type="hidden" id="galerie-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="galerie-title">Titre</label>
+                        <input type="text" id="galerie-title" placeholder="Ex: Formation janvier 2025">
+                    </div>
+                    <div class="form-group">
+                        <label for="galerie-category">Catégorie</label>
+                        <select id="galerie-category">
+                            <option value="">Sélectionner une catégorie</option>
+                            <option value="formations">Formations</option>
+                            <option value="evenements">Événements</option>
+                            <option value="equipe">Équipe</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="galerie-description">Description</label>
+                        <textarea id="galerie-description" rows="3" placeholder="Description de la photo..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="galerie-image-file">Image</label>
+                        <input type="file" id="galerie-image-file" accept="image/*">
+                        <input type="hidden" id="galerie-current-image">
+                        <small class="form-help">Laissez vide pour conserver l'image actuelle</small>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeGalerieModal()">
+                        Annuler
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Détails Inscription -->
+    <div id="inscription-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Détails de l'inscription</h3>
+                <button class="modal-close" onclick="closeInscriptionModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="inscription-details" class="details-content">
+                <!-- Les détails seront affichés ici -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Vérifier l'authentification
+        if (sessionStorage.getItem('admin_authenticated') !== 'true') {
+            window.location.href = 'admin-login.html';
+        }
+
+        // Variables globales
+        let formationsData = [];
+        let evenementsData = [];
+        let galerieData = [];
+        let inscriptionsData = [];
+        let currentEditId = null;
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            setupNavigation();
+            loadAllData();
+        });
+
+        // Navigation
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item[data-section]');
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const section = item.getAttribute('data-section');
+                    showSection(section);
+                });
+            });
+        }
+
+        function showSection(sectionName) {
+            // Mettre à jour la navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.nav-item[data-section="${sectionName}"]`)?.classList.add('active');
+
+            // Mettre à jour les sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${sectionName}-section`)?.classList.add('active');
+
+            // Mettre à jour le titre
+            const titles = {
+                'dashboard': 'Tableau de bord',
+                'formations': 'Gestion des Formations',
+                'evenements': 'Gestion des Événements',
+                'galerie': 'Gestion de la Galerie',
+                'inscriptions': 'Inscriptions aux Formations'
+            };
+            document.getElementById('page-title').textContent = titles[sectionName] || 'Tableau de bord';
+        }
+
+        // Charger toutes les données
+        async function loadAllData() {
+            await Promise.all([
+                loadFormations(),
+                loadEvenements(),
+                loadGalerie(),
+                loadInscriptions()
+            ]);
+            updateStats();
+        }
+
+        // Stats
+        function updateStats() {
+            document.getElementById('stat-formations').textContent = formationsData.length;
+            document.getElementById('stat-evenements').textContent = evenementsData.length;
+            document.getElementById('stat-galerie').textContent = galerieData.length;
+            document.getElementById('stat-inscriptions').textContent = inscriptionsData.length;
+        }
+
+        // ============= FORMATIONS =============
+
+        async function loadFormations() {
+            try {
+                const response = await fetch('api/formations.php?limit=1000');
+                const result = await response.json();
+                formationsData = result.data || [];
+                displayFormations();
+            } catch (error) {
+                console.error('Erreur chargement formations:', error);
+                displayFormationsError();
+            }
+        }
+
+        function displayFormations() {
+            const tbody = document.getElementById('formations-table-body');
+            if (formationsData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="no-data">Aucune formation</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = formationsData.map(formation => `
+                <tr>
+                    <td>${formation.title || '-'}</td>
+                    <td>${getCategoryLabel(formation.category)}</td>
+                    <td>${formatDate(formation.date)}</td>
+                    <td><span class="badge ${formation.status}">${getStatusLabel(formation.status)}</span></td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="action-btn edit" onclick="editFormation('${formation.id}')" title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete" onclick="deleteFormation('${formation.id}')" title="Supprimer">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function displayFormationsError() {
+            const tbody = document.getElementById('formations-table-body');
+            tbody.innerHTML = '<tr><td colspan="5" class="no-data">Erreur de chargement</td></tr>';
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                'upcoming': 'À venir',
+                'ongoing': 'En cours',
+                'completed': 'Terminée',
+                'past': 'Réalisé'
+            };
+            return labels[status] || status || '-';
+        }
+
+        function getCategoryLabel(category) {
+            const categories = {
+                'education-financiere': 'Éducation Financière',
+                'coaching': 'Coaching & PNL',
+                'leadership': 'Leadership',
+                'recherche': 'Recherche'
+            };
+            return categories[category] || category || '-';
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) return dateString;
+            return date.toLocaleDateString('fr-FR');
+        }
+
+        function openFormationModal(id = null) {
+            console.log('openFormationModal called with ID:', id);
+
+            currentEditId = id;
+            const modal = document.getElementById('formation-modal');
+            if (!modal) {
+                alert('Erreur: fenêtre modale non trouvée !');
+                return;
+            }
+
+            const form = document.getElementById('formation-form');
+            if (form) {
+                form.reset();
+                document.getElementById('formation-current-image').value = '';
+            }
+
+            const title = document.getElementById('formation-modal-title');
+
+            if (id) {
+                title.textContent = 'Modifier la formation';
+                const formation = formationsData.find(f => f.id === id);
+                if (formation) {
+                    document.getElementById('formation-id').value = formation.id;
+                    document.getElementById('formation-title').value = formation.title || '';
+                    document.getElementById('formation-category').value = formation.category || '';
+                    document.getElementById('formation-date').value = formation.date || '';
+                    document.getElementById('formation-duration').value = formation.duration || '';
+                    document.getElementById('formation-price').value = formation.price || '';
+                    document.getElementById('formation-location').value = formation.location || '';
+                    document.getElementById('formation-status').value = formation.status || '';
+                    document.getElementById('formation-description').value = formation.description || '';
+                    document.getElementById('formation-video-url').value = formation.video_url || '';
+                    document.getElementById('formation-external-link').value = formation.external_link || '';
+                    // Store current image URL if exists
+                    if (formation.image_url) {
+                        document.getElementById('formation-current-image').value = formation.image_url;
+                    }
+                }
+            } else {
+                title.textContent = 'Nouvelle formation';
+                document.getElementById('formation-id').value = '';
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeFormationModal() {
+            document.getElementById('formation-modal').classList.remove('active');
+            currentEditId = null;
+        }
+
+        document.getElementById('formation-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('title', document.getElementById('formation-title').value);
+            formData.append('category', document.getElementById('formation-category').value);
+            formData.append('date', document.getElementById('formation-date').value);
+            formData.append('duration', document.getElementById('formation-duration').value);
+            formData.append('price', document.getElementById('formation-price').value);
+            formData.append('location', document.getElementById('formation-location').value);
+            formData.append('status', document.getElementById('formation-status').value);
+            formData.append('description', document.getElementById('formation-description').value);
+            formData.append('video_url', document.getElementById('formation-video-url').value); // Now handles both text field content
+            formData.append('external_link', document.getElementById('formation-external-link').value);
+
+            // Handle image upload
+            const fileInput = document.getElementById('formation-image-file');
+            if (fileInput.files.length > 0) {
+                formData.append('images[]', fileInput.files[0]);
+            } else {
+                // Check if we want to keep the current image (or if backend handles partial updates)
+                // Typically for FormData, if we don't send a file, the backend might overwrite with null or keep it.
+                // Our PHP API saves 'images' if provided. If not provided, it keeps old value if partial update logic exists,
+                // BUT api/formations.php replaces data arrays.
+                // However,formations.php logic: if POST, merges. if PUT, merges.
+                // So simply NOT sending 'images' key is safest if we don't want to change it.
+            }
+            // Note: The API 'formations.php' expects 'images' field for files or JSON if URLs.
+            // 'save_uploaded_files' checks $_FILES['images'].
+
+            try {
+                let response;
+                if (currentEditId) {
+                    response = await fetch(`api/formations.php?id=${currentEditId}`, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        body: formData
+                    });
+                } else {
+                    response = await fetch('api/formations.php', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        body: formData
+                    });
+                }
+
+                if (response.ok) {
+                    await loadFormations();
+                    updateStats();
+                    closeFormationModal();
+                    alert('Formation enregistrée avec succès !');
+                } else {
+                    alert('Erreur lors de l\'enregistrement');
+                }
+            } catch (e) {
+                console.error('Erreur:', e);
+                alert('Erreur lors de l\'enregistrement');
+            }
+        });
+
+        function editFormation(id) {
+            openFormationModal(id);
+        }
+
+        async function deleteFormation(id) {
+            if (!confirm('Êtes-vous sûr de vouloir supprimer cette formation ?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`api/formations.php?id=${id}`, {
+                    method: 'DELETE',
+                    credentials: 'same-origin'
+                });
+
+                if (response.ok) {
+                    await loadFormations();
+                    updateStats();
+                    alert('Formation supprimée avec succès !');
+                } else {
+                    alert('Erreur lors de la suppression');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Erreur lors de la suppression');
+            }
+        }
+
+        // ============= ÉVÉNEMENTS =============
+
+        async function loadEvenements() {
+            try {
+                const response = await fetch('api/events.php?limit=1000');
+                const result = await response.json();
+                evenementsData = result.data || [];
+                displayEvenements();
+            } catch (error) {
+                console.error('Erreur chargement événements:', error);
+                displayEvenementsError();
+            }
+        }
+
+        function displayEvenements() {
+            const tbody = document.getElementById('evenements-table-body');
+            if (evenementsData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="no-data">Aucun événement</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = evenementsData.map(evenement => `
+                <tr>
+                    <td>${evenement.title || '-'}</td>
+                    <td>${evenement.date || '-'}</td>
+                    <td>${evenement.location || '-'}</td>
+                    <td><span class="badge ${evenement.status}">${getStatusLabel(evenement.status)}</span></td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="action-btn edit" onclick="editEvenement('${evenement.id}')" title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete" onclick="deleteEvenement('${evenement.id}')" title="Supprimer">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function displayEvenementsError() {
+            const tbody = document.getElementById('evenements-table-body');
+            tbody.innerHTML = '<tr><td colspan="5" class="no-data">Erreur de chargement</td></tr>';
+        }
+
+        function openEvenementModal(id = null) {
+            currentEditId = id;
+            console.log('openEvenementModal called with ID:', id);
+            const modal = document.getElementById('evenement-modal');
+            if (!modal) {
+                alert('Erreur: fenêtre modale événement non trouvée !');
+                return;
+            }
+
+            const form = document.getElementById('evenement-form');
+            if (form) {
+                form.reset();
+                document.getElementById('evenement-current-image').value = '';
+            }
+
+            const title = document.getElementById('evenement-modal-title');
+
+            if (id) {
+                title.textContent = 'Modifier l\'événement';
+                const evenement = evenementsData.find(e => e.id === id);
+                if (evenement) {
+                    document.getElementById('evenement-id').value = evenement.id;
+                    document.getElementById('evenement-title').value = evenement.title || '';
+                    document.getElementById('evenement-date').value = evenement.date || '';
+                    document.getElementById('evenement-location').value = evenement.location || '';
+                    document.getElementById('evenement-type').value = evenement.type || '';
+                    document.getElementById('evenement-status').value = evenement.status || '';
+                    document.getElementById('evenement-description').value = evenement.description || '';
+                    document.getElementById('evenement-video-url').value = evenement.video_url || '';
+                    document.getElementById('evenement-external-link').value = evenement.external_link || '';
+                    if (evenement.image_url) {
+                        document.getElementById('evenement-current-image').value = evenement.image_url;
+                    }
+                }
+            } else {
+                title.textContent = 'Nouvel événement';
+                document.getElementById('evenement-id').value = '';
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeEvenementModal() {
+            document.getElementById('evenement-modal').classList.remove('active');
+            currentEditId = null;
+        }
+
+        document.getElementById('evenement-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('title', document.getElementById('evenement-title').value);
+            formData.append('date', document.getElementById('evenement-date').value);
+            formData.append('location', document.getElementById('evenement-location').value);
+            formData.append('type', document.getElementById('evenement-type').value);
+            formData.append('status', document.getElementById('evenement-status').value);
+            formData.append('description', document.getElementById('evenement-description').value);
+            formData.append('video_url', document.getElementById('evenement-video-url').value);
+            formData.append('external_link', document.getElementById('evenement-external-link').value);
+
+            const fileInput = document.getElementById('evenement-image-file');
+            if (fileInput.files.length > 0) {
+                formData.append('images[]', fileInput.files[0]);
+            }
+
+            try {
+                let response;
+                if (currentEditId) {
+                    // Using POST with ?id=... and relying on API modification to handle update
+                    response = await fetch(`api/events.php?id=${currentEditId}`, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        body: formData
+                    });
+                } else {
+                    response = await fetch('api/events.php', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        body: formData
+                    });
+                }
+
+                if (response.ok) {
+                    await loadEvenements();
+                    updateStats();
+                    closeEvenementModal();
+                    alert('Événement enregistré avec succès !');
+                } else {
+                    alert('Erreur lors de l\'enregistrement');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Erreur lors de l\'enregistrement');
+            }
+        });
+
+        function editEvenement(id) {
+            openEvenementModal(id);
+        }
+
+        async function deleteEvenement(id) {
+            if (!confirm('Êtes-vous sûr de vouloir supprimer cet événement ?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`api/events.php?id=${id}`, {
+                        method: 'DELETE',
+                        credentials: 'same-origin'
+                });
+
+                if (response.ok) {
+                    await loadEvenements();
+                    updateStats();
+                    alert('Événement supprimé avec succès !');
+                } else {
+                    alert('Erreur lors de la suppression');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Erreur lors de la suppression');
+            }
+        }
+
+        // ============= GALERIE =============
+
+        async function loadGalerie() {
+            try {
+                const response = await fetch('api/gallery.php?limit=1000');
+                const result = await response.json();
+                galerieData = result.data || [];
+                displayGalerie();
+            } catch (error) {
+                console.error('Erreur chargement galerie:', error);
+                displayGalerieError();
+            }
+        }
+
+        function displayGalerie() {
+            const container = document.getElementById('galerie-grid');
+            if (galerieData.length === 0) {
+                container.innerHTML = '<div class="no-data">Aucune photo</div>';
+                return;
+            }
+
+            container.innerHTML = galerieData.map(photo => {
+                const imgUrl = photo.image_url || photo.filename;
+                return `
+                <div class="galerie-item">
+                    <div class="galerie-actions">
+                        <button class="action-btn edit" onclick="editGalerie('${photo.id}')" title="Modifier">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete" onclick="deleteGalerie('${photo.id}')" title="Supprimer">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    ${imgUrl ?
+                    `<img src="${imgUrl}" alt="${photo.title || ''}" class="galerie-image">` :
+                    `<div class="galerie-placeholder"><i class="fas fa-image"></i></div>`
+                }
+                    <div class="galerie-info">
+                        <h4>${photo.title || 'Sans titre'}</h4>
+                        <p>${photo.category || '-'}</p>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function displayGalerieError() {
+            const container = document.getElementById('galerie-grid');
+            container.innerHTML = '<div class="no-data">Erreur de chargement</div>';
+        }
+
+        function openGalerieModal(id = null) {
+            currentEditId = id;
+            console.log('openGalerieModal called with ID:', id);
+            const modal = document.getElementById('galerie-modal');
+            if (!modal) {
+                alert('Erreur: fenêtre modale galerie non trouvée !');
+                return;
+            }
+
+            const form = document.getElementById('galerie-form');
+            if (form) {
+                form.reset();
+                document.getElementById('galerie-current-image').value = '';
+            }
+
+            const title = document.getElementById('galerie-modal-title');
+
+            if (id) {
+                title.textContent = 'Modifier la photo';
+                const photo = galerieData.find(g => g.id === id);
+                if (photo) {
+                    document.getElementById('galerie-id').value = photo.id;
+                    document.getElementById('galerie-title').value = photo.title || '';
+                    document.getElementById('galerie-category').value = photo.category || '';
+                    document.getElementById('galerie-description').value = photo.description || '';
+                    if (photo.image_url) {
+                        document.getElementById('galerie-current-image').value = photo.image_url;
+                    }
+                }
+            } else {
+                title.textContent = 'Nouvelle photo';
+                document.getElementById('galerie-id').value = '';
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeGalerieModal() {
+            document.getElementById('galerie-modal').classList.remove('active');
+            currentEditId = null;
+        }
+
+        document.getElementById('galerie-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('title', document.getElementById('galerie-title').value);
+            formData.append('category', document.getElementById('galerie-category').value);
+            formData.append('description', document.getElementById('galerie-description').value);
+
+            const fileInput = document.getElementById('galerie-image-file');
+            if (fileInput.files.length > 0) {
+                formData.append('photo', fileInput.files[0]); // API uses 'photo' for gallery
+            }
+
+            try {
+                let response;
+                if (currentEditId) {
+                    response = await fetch(`api/gallery.php?id=${currentEditId}`, {
+                        method: 'POST', // Using POST for update (will need API adjustment)
+                        credentials: 'same-origin',
+                        body: formData
+                    });
+                } else {
+                    response = await fetch('api/gallery.php', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        body: formData
+                    });
+                }
+
+                if (response.ok) {
+                    await loadGalerie();
+                    updateStats();
+                    closeGalerieModal();
+                    alert('Photo enregistrée avec succès !');
+                } else {
+                    alert('Erreur lors de l\'enregistrement');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Erreur lors de l\'enregistrement');
+            }
+        });
+
+        function editGalerie(id) {
+            openGalerieModal(id);
+        }
+
+        async function deleteGalerie(id) {
+            if (!confirm('Êtes-vous sûr de vouloir supprimer cette photo ?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`api/gallery.php?id=${id}`, {
+                    method: 'DELETE',
+                    credentials: 'same-origin'
+                });
+
+                if (response.ok) {
+                    await loadGalerie();
+                    updateStats();
+                    alert('Photo supprimée avec succès !');
+                } else {
+                    alert('Erreur lors de la suppression');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Erreur lors de la suppression');
+            }
+        }
+
+        // ============= INSCRIPTIONS =============
+
+        async function loadInscriptions() {
+            try {
+                const response = await fetch('api/inscriptions.php?limit=1000');
+                const result = await response.json();
+                inscriptionsData = result.data || [];
+                displayInscriptions();
+            } catch (error) {
+                console.error('Erreur chargement inscriptions:', error);
+                displayInscriptionsError();
+            }
+        }
+
+        function displayInscriptions() {
+            const tbody = document.getElementById('inscriptions-table-body');
+            if (inscriptionsData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="no-data">Aucune inscription</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = inscriptionsData.map(inscription => `
+                <tr>
+                    <td>${inscription.nom || '-'} ${inscription.prenom || ''}</td>
+                    <td>${inscription.email || '-'}</td>
+                    <td>${inscription.formation_title || '-'}</td>
+                    <td>${inscription.created_at ? new Date(inscription.created_at).toLocaleDateString('fr-FR') : '-'}</td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="action-btn view" onclick="viewInscription('${inscription.id}')" title="Voir">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-btn delete" onclick="deleteInscription('${inscription.id}')" title="Supprimer">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function displayInscriptionsError() {
+            const tbody = document.getElementById('inscriptions-table-body');
+            tbody.innerHTML = '<tr><td colspan="5" class="no-data">Erreur de chargement</td></tr>';
+        }
+
+        function viewInscription(id) {
+            const inscription = inscriptionsData.find(i => i.id === id);
+            if (!inscription) return;
+
+            const modal = document.getElementById('inscription-modal');
+            const details = document.getElementById('inscription-details');
+
+            details.innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-label">Nom</div>
+                    <div class="detail-value">${inscription.nom || '-'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Prénom</div>
+                    <div class="detail-value">${inscription.prenom || '-'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Email</div>
+                    <div class="detail-value">${inscription.email || '-'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Téléphone</div>
+                    <div class="detail-value">${inscription.telephone || '-'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Âge</div>
+                    <div class="detail-value">${inscription.age || '-'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Profession</div>
+                    <div class="detail-value">${inscription.profession || '-'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Formation</div>
+                    <div class="detail-value">${inscription.formation_title || '-'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Message</div>
+                    <div class="detail-value">${inscription.message || '-'}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Date inscription</div>
+                    <div class="detail-value">${inscription.created_at ? new Date(inscription.created_at).toLocaleString('fr-FR') : '-'}</div>
+                </div>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        function closeInscriptionModal() {
+            document.getElementById('inscription-modal').classList.remove('active');
+        }
+
+        async function deleteInscription(id) {
+            if (!confirm('Êtes-vous sûr de vouloir supprimer cette inscription ?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`api/inscriptions.php?id=${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    await loadInscriptions();
+                    updateStats();
+                    alert('Inscription supprimée avec succès !');
+                } else {
+                    alert('Erreur lors de la suppression');
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Erreur lors de la suppression');
+            }
+        }
+
+        // ============= UTILITAIRES =============
+
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('open');
+        }
+
+        function logout() {
+            if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+                sessionStorage.removeItem('admin_authenticated');
+                window.location.href = 'admin-login.html';
+            }
+        }
+
+        // Rendre les fonctions accessibles globalement
+        window.showSection = showSection;
+        window.openFormationModal = openFormationModal;
+        window.closeFormationModal = closeFormationModal;
+        window.editFormation = editFormation;
+        window.deleteFormation = deleteFormation;
+        window.openEvenementModal = openEvenementModal;
+        window.closeEvenementModal = closeEvenementModal;
+        window.editEvenement = editEvenement;
+        window.deleteEvenement = deleteEvenement;
+        window.openGalerieModal = openGalerieModal;
+        window.closeGalerieModal = closeGalerieModal;
+        window.editGalerie = editGalerie;
+        window.deleteGalerie = deleteGalerie;
+        window.viewInscription = viewInscription;
+        window.closeInscriptionModal = closeInscriptionModal;
+        window.deleteInscription = deleteInscription;
+        window.toggleSidebar = toggleSidebar;
+        window.logout = logout;
+    </script>
+</body>
+
+</html>
